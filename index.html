@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhruv Lodaliya</title>
+<meta name="description" content="Dhruv Lodaliya — Software Engineer building backend systems, AI assistants and CI/CD in Java, Spring Boot, Node.js and GCP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --surface-2: #efede6;
+    --text: #17181c;
+    --muted: #5b5e68;
+    --line: #e2dfd6;
+    --accent: #2f5bea;
+    --accent-soft: #e5ebfd;
+    --accent-2: #0f9d76;
+    --shadow: 0 1px 2px rgba(20,20,30,.04), 0 8px 24px rgba(20,20,30,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1115; --surface: #161920; --surface-2: #1d212a; --text: #eceef3;
+      --muted: #9aa0ad; --line: #272b35; --accent: #7c9bff; --accent-soft: #1e2744;
+      --accent-2: #3fd0a5; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1115; --surface: #161920; --surface-2: #1d212a; --text: #eceef3;
+    --muted: #9aa0ad; --line: #272b35; --accent: #7c9bff; --accent-soft: #1e2744;
+    --accent-2: #3fd0a5; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--text);
+    font: 16px/1.65 Inter, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  html, body { overflow-x: hidden; }
+  .job > div, .grid2 > *, .skills > * { min-width: 0; }
+  .repo, .contact .btn { overflow-wrap: anywhere; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: "Space Grotesk", sans-serif; letter-spacing: -0.02em; line-height: 1.15; }
+  .mono { font-family: "JetBrains Mono", monospace; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-family: "Space Grotesk"; font-weight: 700; font-size: 18px; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 26px; align-items: center; font-size: 14px; color: var(--muted); }
+  .nav-links a:hover { color: var(--text); }
+  .theme-btn {
+    width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--text); cursor: pointer; display: grid; place-items: center;
+  }
+
+  /* Hero */
+  .hero { padding: 96px 0 72px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted);
+    border: 1px solid var(--line); background: var(--surface); padding: 6px 12px; border-radius: 999px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-2) 20%, transparent); }
+  .hero h1 { font-size: clamp(42px, 7vw, 76px); margin: 22px 0 18px; font-weight: 700; }
+  .hero h1 .grad { color: var(--accent); }
+  .hero p.lead { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 680px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 12px;
+    font-weight: 500; font-size: 15px; border: 1px solid var(--line); background: var(--surface);
+    transition: transform .15s, border-color .15s;
+  }
+  .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn svg { width: 18px; height: 18px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 60px; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .stat b { font-family: "Space Grotesk"; font-size: 30px; display: block; }
+  .stat span { font-size: 13px; color: var(--muted); }
+
+  /* Sections */
+  section { padding: 72px 0; border-top: 1px solid var(--line); }
+  .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; }
+  .sec-head .num { color: var(--accent); font-size: 14px; }
+  .sec-head h2 { font-size: clamp(28px, 4vw, 38px); }
+
+  /* About */
+  .about-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 28px; align-items: start; }
+  .about-grid > * { min-width: 0; }
+  .about-text p { font-size: 17px; margin-bottom: 16px; color: var(--muted); }
+  .about-text strong { color: var(--text); font-weight: 600; }
+  .open-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 26px; box-shadow: var(--shadow); }
+  .open-head { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--accent-2); font-weight: 600; }
+  .open-card h3 { font-size: 22px; margin: 10px 0 4px; }
+  .open-sub { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+  .cities { list-style: none; display: grid; gap: 6px; }
+  .cities li { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); font-weight: 500; }
+  .cities li span { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; font-size: 12px; background: var(--accent-soft); color: var(--accent); }
+  .cities li:first-child { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+
+  /* Experience */
+  .job { display: grid; grid-template-columns: 200px 1fr; gap: 28px; padding: 28px 0; border-bottom: 1px dashed var(--line); }
+  .job:last-child { border-bottom: none; }
+  .job .when { font-size: 13px; color: var(--muted); }
+  .job .where { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .job h3 { font-size: 22px; }
+  .job .role { color: var(--accent); font-weight: 500; margin: 2px 0 14px; }
+  .job ul { padding-left: 18px; color: var(--text); }
+  .job li { margin-bottom: 8px; }
+  .job li::marker { color: var(--accent); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .tag { font-family: "JetBrains Mono"; font-size: 12px; padding: 4px 10px; border-radius: 8px; background: var(--surface-2); color: var(--muted); }
+
+  /* Projects */
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px;
+    box-shadow: var(--shadow); transition: transform .2s, border-color .2s; display: flex; flex-direction: column;
+  }
+  a.card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .card h3 { font-size: 21px; margin-bottom: 10px; display: flex; justify-content: space-between; gap: 10px; }
+  .card h3 .arrow { color: var(--accent); }
+  .card p { color: var(--muted); font-size: 15px; }
+  .card ul { color: var(--muted); font-size: 15px; padding-left: 18px; margin-top: 4px; }
+  .card li { margin-bottom: 6px; }
+  .card .tags { margin-top: auto; padding-top: 18px; }
+  .card .repo { font-size: 12px; color: var(--accent); margin-bottom: 12px; }
+
+  /* Project deep-dives */
+  .proj { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 32px; box-shadow: var(--shadow); margin-bottom: 24px; }
+  .proj-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  .proj-top h3 { font-size: 26px; }
+  .proj-top .repo { font-size: 12px; color: var(--accent); margin-top: 6px; display: inline-block; overflow-wrap: anywhere; }
+  .proj .intro { color: var(--muted); margin: 14px 0 24px; max-width: 760px; }
+  .proj h4 { font-family: "Space Grotesk"; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 26px 0 12px; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .flow .step { font-family: "JetBrains Mono"; font-size: 12.5px; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); }
+  .flow .step.ok { border-color: color-mix(in srgb, var(--accent-2) 50%, var(--line)); color: var(--accent-2); }
+  .flow .step.hi { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); color: var(--accent); }
+  .flow .arr { color: var(--muted); font-size: 14px; }
+  .flow-note { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .feat { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .feat > div { min-width: 0; border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: var(--bg); }
+  .feat b { display: block; font-family: "Space Grotesk"; font-size: 16px; margin-bottom: 4px; }
+  .feat p { font-size: 14.5px; color: var(--muted); }
+  .feat code, .proj .intro code { font-family: "JetBrains Mono"; font-size: 12.5px; background: var(--surface-2); padding: 1px 5px; border-radius: 5px; }
+  @media (max-width: 760px) { .proj { padding: 22px 18px; } .feat { grid-template-columns: 1fr; } }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .skills h3 { font-size: 16px; margin-bottom: 4px; }
+  .skills .where-used { font-size: 12px; color: var(--accent); margin-bottom: 14px; }
+  .skills .card > .tags:first-of-type { margin-top: 10px !important; }
+
+  /* Edu & certs */
+  .edu-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .badge { display: inline-block; font-family: "JetBrains Mono"; font-size: 13px; background: var(--accent-soft); color: var(--accent); padding: 4px 10px; border-radius: 8px; margin-top: 12px; }
+  .cert { display: flex; gap: 14px; align-items: flex-start; padding: 16px 0; border-bottom: 1px dashed var(--line); }
+  .cert:last-child { border-bottom: none; }
+  .cert .ic { flex: 0 0 38px; height: 38px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
+  .cert .ic svg { width: 18px; height: 18px; }
+  .cert b { display: block; }
+  .cert span { color: var(--muted); font-size: 14px; }
+
+  /* Contact */
+  .contact { text-align: center; padding: 96px 0; }
+  .contact h2 { font-size: clamp(32px, 5vw, 52px); margin-bottom: 14px; }
+  .contact p { color: var(--muted); max-width: 520px; margin: 0 auto 30px; }
+  .contact .cta { justify-content: center; }
+  footer { border-top: 1px solid var(--line); padding: 26px 0; font-size: 13px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+  @media (max-width: 760px) {
+    .wrap { padding: 0 16px; }
+    .nav-links a { display: none; }
+    .hero { padding: 64px 0 48px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .job { grid-template-columns: 1fr; gap: 8px; }
+    .grid2 { grid-template-columns: 1fr; }
+    .skills { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">dhruv<span>.</span>dev</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>Open to SDE-1 roles · Bangalore, Pune, Hyderabad &amp; more</span>
+    <h1>Hi, I'm Dhruv.<br>I build <span class="grad">backends that scale</span>.</h1>
+    <p class="lead">Software Engineer with nearly 3 years of experience building secured REST APIs and microservices in Java and Spring Boot, and now Node.js, TypeScript and React Native. Most recently I built shared-profile, AI assistant and CI/CD systems at a US startup.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:dhruvlodaliya02@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        Email me
+      </a>
+      <a class="btn" href="https://github.com/dhruv9596" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+        GitHub
+      </a>
+      <a class="btn" href="https://www.linkedin.com/in/dhruv-lodaliya/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        LinkedIn
+      </a>
+      <a class="btn" href="Dhruv_Lodaliya_Resume.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+        Resume
+      </a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="num mono">01</span><h2>About</h2></div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm a backend-focused software engineer with nearly 3 years of experience building secured REST APIs and microservices. I started in <strong>Java, Spring Boot and PostgreSQL</strong>, building JWT-secured APIs and automated batch workflows for a utility platform built on Oracle Utilities (C2M).</p>
+        <p>Since December 2025 I've worked as a full-stack engineer at a US startup, where I work across three repos, a <strong>Node.js + TypeScript</strong> backend on Firebase and GCP Cloud Run, an <strong>LLM-powered AI assistant</strong> (OpenAI, Anthropic, Google behind one API) and a <strong>React Native</strong> app. I built its multi-parent shared profiles, scheduled AI-generated checkup notes, and the CI/CD pipeline end to end.</p>
+        <p>What I enjoy most: designing APIs that stay correct under concurrency and retries, cutting needless load (one sync redesign cut timer API calls by 97%), and automating anything I'd otherwise do by hand.</p>
+      </div>
+      <aside class="open-card reveal">
+        <div class="open-head"><span class="dot"></span>Open to opportunities</div>
+        <h3>SDE-1 · Backend / Full-Stack</h3>
+        <p class="open-sub">Preferred locations, in order:</p>
+        <ol class="cities">
+          <li><span class="mono">1</span>Bangalore</li>
+          <li><span class="mono">2</span>Pune</li>
+          <li><span class="mono">3</span>Hyderabad</li>
+          <li><span class="mono">4</span>Mumbai</li>
+          <li><span class="mono">5</span>Delhi NCR / Gurugram</li>
+          <li><span class="mono">6</span>Ahmedabad</li>
+        </ol>
+        <a class="btn primary" href="mailto:dhruvlodaliya02@gmail.com" style="width:100%;justify-content:center;margin-top:18px">Get in touch</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="num mono">02</span><h2>Experience</h2></div>
+
+    <div class="job reveal">
+      <div>
+        <div class="when mono">Dec 2025 — Present</div>
+        <div class="where">Seattle, USA · Remote</div>
+      </div>
+      <div>
+        <h3>CoddleAI Inc.</h3>
+        <div class="role">Mid-Level Full Stack Engineer</div>
+        <ul>
+          <li>Delivered multi-parent shared profiles with an owner-only invite flow, a roles data migration and cross-parent timer sync within ~60s, cutting timer API calls by over 97% (a 10-hour sleep session dropped from 25,200 calls to 600).</li>
+          <li>Migrated the app to provider-neutral V2 AI assistant endpoints with conversation memory (OpenAI, Anthropic, Google behind one backend), built a Remote Config V1/V2 switch for gradual rollout and rollback, and retired V1 across three repos by deleting 80+ dead endpoints.</li>
+          <li>Shipped scheduled, AI-generated pediatrician checkup notes and milestone tips using Claude with age-based safety rules, Firestore feature flags and Cloud Scheduler — live for 100% of production users.</li>
+          <li>Hardened the voice assistant backend with a server-side speech-to-text proxy (per-parent limits of 120/hour, 600/day) and a Redis lock that makes retried voice commands idempotent.</li>
+          <li>Solely built CI/CD for a React Native app and two Cloud Run backends with GitHub Actions and Fastlane, including automated test gates, weekly App Store submission and a Stallion OTA pipeline (native-change gate, 10% canary).</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Node.js</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">Express</span><span class="tag">Firebase</span><span class="tag">GCP Cloud Run</span><span class="tag">Redis</span><span class="tag">OpenAI</span><span class="tag">Anthropic</span><span class="tag">React Native</span><span class="tag">GitHub Actions</span><span class="tag">Fastlane</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="job reveal">
+      <div>
+        <div class="when mono">Jan 2024 — Nov 2025</div>
+        <div class="where">Ahmedabad, India</div>
+      </div>
+      <div>
+        <h3>Abjayon Inc.</h3>
+        <div class="role">Staff Consultant</div>
+        <ul>
+          <li>Engineered secured Spring Boot REST APIs with request validation and JWT authentication for CRUD and business operations in the ImpressCX (ICX) platform, built on Oracle Utilities (C2M).</li>
+          <li>Automated 4 daily Batch Control workflows for meter-reading transmission, replacing manual database queries and hand-sent data, and integrated NFMS alerts so the team only checks when an alert fires.</li>
+          <li>Refactored 10+ endpoints into a layered controller, service and repository architecture.</li>
+          <li>Improved reliability of 10+ API endpoints with optimized queries, exponential backoff retries and structured logging.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Groovy</span><span class="tag">OUAF (C2M)</span><span class="tag">PostgreSQL</span><span class="tag">Maven</span><span class="tag">JWT</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="num mono">03</span><h2>Projects</h2></div>
+
+    <article class="proj reveal">
+      <div class="proj-top">
+        <div>
+          <h3>Hotel Management App</h3>
+          <a class="repo mono" href="https://github.com/dhruv9596/HotelManagementApp" target="_blank" rel="noopener">github.com/dhruv9596/HotelManagementApp ↗</a>
+        </div>
+        <a class="btn" href="https://github.com/dhruv9596/HotelManagementApp" target="_blank" rel="noopener">View code</a>
+      </div>
+      <p class="intro">An Airbnb-style hotel booking backend: hotel managers list hotels, rooms and per-day inventory, and guests search by city and dates, reserve rooms, add guests and pay through Stripe. It has 29 REST endpoints across auth, browsing, bookings, admin and webhooks.</p>
+
+      <h4>Booking lifecycle</h4>
+      <div class="flow">
+        <span class="step">RESERVED</span><span class="arr">→</span>
+        <span class="step">GUESTS_ADDED</span><span class="arr">→</span>
+        <span class="step hi">PAYMENT_PENDING</span><span class="arr">→</span>
+        <span class="step ok">CONFIRMED</span><span class="arr">→</span>
+        <span class="step">CANCELLED + refund</span>
+      </div>
+      <p class="flow-note">A reservation holds rooms for 10 minutes. Stripe's <span class="mono">checkout.session.completed</span> webhook moves it to CONFIRMED, and cancelling issues a Stripe refund and releases the rooms.</p>
+
+      <h4>Dynamic pricing chain</h4>
+      <div class="flow">
+        <span class="step">Base price</span><span class="arr">→</span>
+        <span class="step">× surge factor</span><span class="arr">→</span>
+        <span class="step">× 1.2 if &gt;80% occupied</span><span class="arr">→</span>
+        <span class="step">× 1.15 if within 7 days</span><span class="arr">→</span>
+        <span class="step hi">× 1.25 holiday</span>
+      </div>
+      <p class="flow-note">Each pricing rule wraps the previous one (Strategy + Decorator), so a rule can be added or removed without touching the others.</p>
+
+      <h4>What's inside</h4>
+      <div class="feat">
+        <div><b>No double-booking</b><p>Inventory rows use pessimistic write locks while reserving, confirming and cancelling. Each date tracks <code>total</code>, <code>reserved</code> and <code>booked</code> counts separately.</p></div>
+        <div><b>Hourly repricing job</b><p>A <code>@Scheduled</code> job pages through hotels 100 at a time, reprices a year of inventory, and stores the cheapest price per hotel per day so search stays fast.</p></div>
+        <div><b>City + date search</b><p>A single JPQL query returns only hotels with enough free rooms on <em>every</em> night of the stay, with pagination.</p></div>
+        <div><b>JWT auth with roles</b><p>Stateless Spring Security with BCrypt, 10-minute access tokens and refresh tokens. <code>/admin/**</code> is limited to the <code>HOTEL_MANAGER</code> role.</p></div>
+        <div><b>Owner reports</b><p>Hotel owners can pull confirmed bookings, total revenue and average revenue per booking for any date range.</p></div>
+        <div><b>Consistent API responses</b><p>A global response wrapper and exception handler give every endpoint the same success and error shape.</p></div>
+      </div>
+      <div class="tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Spring Security</span><span class="tag">Spring Data JPA</span><span class="tag">PostgreSQL</span><span class="tag">JWT</span><span class="tag">Stripe</span><span class="tag">ModelMapper</span><span class="tag">Lombok</span><span class="tag">Swagger</span><span class="tag">Maven</span></div>
+    </article>
+
+    <article class="proj reveal">
+      <div class="proj-top">
+        <div>
+          <h3>E-commerce Microservices Platform</h3>
+          <a class="repo mono" href="https://github.com/dhruv9596/springboot-ecommerce-microservices" target="_blank" rel="noopener">github.com/dhruv9596/springboot-ecommerce-microservices ↗</a>
+        </div>
+        <a class="btn" href="https://github.com/dhruv9596/springboot-ecommerce-microservices" target="_blank" rel="noopener">View code</a>
+      </div>
+      <p class="intro">An order-to-shipment backend split into five independently deployable Spring Boot services. They find each other through Eureka, talk over OpenFeign, and keep working when a downstream service fails because of Resilience4j circuit breakers.</p>
+
+      <h4>Services</h4>
+      <div class="flow">
+        <span class="step hi">api-gateway</span>
+        <span class="step">discovery-service (Eureka)</span>
+        <span class="step">order-service</span>
+        <span class="step">inventory-service</span>
+        <span class="step">shipping-service</span>
+      </div>
+
+      <h4>Placing an order</h4>
+      <div class="flow">
+        <span class="step">Client</span><span class="arr">→</span>
+        <span class="step hi">Gateway (JWT)</span><span class="arr">→</span>
+        <span class="step">order-service</span><span class="arr">→</span>
+        <span class="step">inventory: check + reduce stock</span><span class="arr">→</span>
+        <span class="step">shipping: create shipment</span><span class="arr">→</span>
+        <span class="step ok">CONFIRMED + tracking ID</span>
+      </div>
+      <p class="flow-note">Cancelling an order calls inventory-service to restock every item.</p>
+
+      <h4>What's inside</h4>
+      <div class="feat">
+        <div><b>Gateway routing</b><p>Spring Cloud Gateway maps <code>/api/v1/orders/**</code> and <code>/api/v1/inventory/**</code> to load-balanced <code>lb://</code> services found through Eureka.</p></div>
+        <div><b>Custom JWT filters</b><p>An authentication filter validates the token and passes <code>X-User-Id</code> downstream. A configurable authorization filter checks roles from the token against each route's allowed roles.</p></div>
+        <div><b>Circuit breakers with fallbacks</b><p>Calls to inventory and shipping are wrapped in Resilience4j circuit breakers. If inventory is down, the order returns FAILED cleanly. If shipping is down, the order still completes and the shipment is marked for retry.</p></div>
+        <div><b>Stock handled in one transaction</b><p>Inventory checks stock, reduces it and calculates the order total in one transaction, rejecting orders it cannot fill.</p></div>
+        <div><b>Shipment tracking</b><p>Shipping generates <code>TRK-XXXXXXXX</code> tracking IDs with an expected delivery date. Order status can be looked up through order-service.</p></div>
+        <div><b>Health and observability</b><p>Actuator endpoints show circuit-breaker health, and global and per-route gateway filters log requests.</p></div>
+      </div>
+      <div class="tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Spring Cloud Gateway</span><span class="tag">Eureka</span><span class="tag">OpenFeign</span><span class="tag">Resilience4j</span><span class="tag">JWT</span><span class="tag">PostgreSQL</span><span class="tag">Actuator</span><span class="tag">Maven</span></div>
+    </article>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="num mono">04</span><h2>Skills</h2></div>
+    <div class="skills">
+      <div class="card reveal"><h3>Languages</h3><div class="where-used mono">What I write day to day</div><div class="tags" style="margin-top:0;padding-top:0"><span class="tag">Java</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">SQL</span><span class="tag">Groovy</span><span class="tag">Swift</span></div></div>
+      <div class="card reveal"><h3>Backend · Node.js</h3><div class="where-used mono">CoddleAI, current</div><div class="tags" style="margin-top:0;padding-top:0"><span class="tag">Node.js</span><span class="tag">TypeScript</span><span class="tag">Express.js</span><span class="tag">Firebase Cloud Functions</span><span class="tag">REST APIs</span><span class="tag">SSE streaming</span><span class="tag">Redis locks &amp; caching</span><span class="tag">Rate limiting</span></div></div>
+      <div class="card reveal"><h3>Backend · Java</h3><div class="where-used mono">Abjayon + personal projects</div><div class="tags" style="margin-top:0;padding-top:0"><span class="tag">Spring Boot</span><span class="tag">Spring Data JPA (Hibernate)</span><span class="tag">Spring Security</span><span class="tag">JWT</span><span class="tag">Spring Cloud Gateway</span><span class="tag">Eureka</span><span class="tag">OpenFeign</span><span class="tag">Resilience4j</span><span class="tag">Microservices</span><span class="tag">OUAF (C2M)</span><span class="tag">Maven</span><span class="tag">Design Patterns</span></div></div>
+      <div class="card reveal"><h3>Mobile &amp; Frontend</h3><div class="where-used mono">CoddleAI, current</div><div class="tags" style="margin-top:0;padding-top:0"><span class="tag">React Native</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Swift / WidgetKit</span><span class="tag">Detox (E2E)</span><span class="tag">Jest</span></div></div>
+      <div class="card reveal"><h3>AI &amp; LLMs</h3><div class="where-used mono">CoddleAI, current</div><div class="tags" style="margin-top:0;padding-top:0"><span class="tag">OpenAI API</span><span class="tag">Anthropic Claude API</span><span class="tag">Google Gemini</span><span class="tag">Multi-provider LLM backend</span><span class="tag">Conversation memory</span><span class="tag">Claude Code</span><span class="tag">MCP</span></div></div>
+      <div class="card reveal"><h3>Databases</h3><div class="tags" style="margin-top:0;padding-top:0"><span class="tag">PostgreSQL</span><span class="tag">Firestore</span><span class="tag">Redis</span><span class="tag">MySQL</span><span class="tag">MongoDB</span><span class="tag">Oracle DB</span></div></div>
+      <div class="card reveal"><h3>Cloud &amp; DevOps</h3><div class="tags" style="margin-top:0;padding-top:0"><span class="tag">GCP Cloud Run</span><span class="tag">Cloud Functions</span><span class="tag">Cloud Scheduler</span><span class="tag">Firebase (Auth, Remote Config, FCM)</span><span class="tag">AWS Cloud Foundations</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Fastlane</span><span class="tag">CI/CD</span><span class="tag">OTA updates (Stallion)</span></div></div>
+      <div class="card reveal"><h3>Tools &amp; Analytics</h3><div class="tags" style="margin-top:0;padding-top:0"><span class="tag">Git</span><span class="tag">Postman</span><span class="tag">Swagger / OpenAPI</span><span class="tag">Mixpanel</span><span class="tag">CleverTap</span><span class="tag">Meta SDK</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="num mono">05</span><h2>Education &amp; Certifications</h2></div>
+    <div class="grid2">
+      <div class="card reveal">
+        <div class="edu-row">
+          <div>
+            <h3 style="font-size:20px">B.Tech, Information Technology</h3>
+            <p>Dharmsinh Desai University, Nadiad</p>
+          </div>
+          <div class="when mono" style="font-size:13px;color:var(--muted)">Dec 2020 — May 2024</div>
+        </div>
+        <span class="badge">CGPA 8.10</span>
+        <h3 style="font-size:16px;margin-top:28px">Accomplishments</h3>
+        <ul>
+          <li>13th rank out of 100 in Binary Beats 3.0 (DDU CodeChef Chapter)</li>
+          <li>250+ problems on LeetCode, 130+ on Coding Ninjas</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="cert"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg></div><div><b>Java Spring / Spring Boot</b><span>Coding Shuttle</span></div></div>
+        <div class="cert"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg></div><div><b>AWS Cloud Foundations</b><span>Amazon Web Services</span></div></div>
+        <div class="cert"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg></div><div><b>React and React Native</b><span>Udemy</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap reveal">
+    <h2>Let's build something.</h2>
+    <p>Open to SDE-1 backend and full-stack roles in Bangalore, Pune, Hyderabad, Mumbai, Delhi NCR and Ahmedabad. Email is the fastest way to reach me.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:dhruvlodaliya02@gmail.com">dhruvlodaliya02@gmail.com</a>
+      <a class="btn" href="tel:+918460959596">+91 84609 59596</a>
+      <a class="btn" href="https://www.linkedin.com/in/dhruv-lodaliya/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/dhruv9596" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Dhruv Lodaliya</span>
+    <span>Ahmedabad, India</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const root = document.documentElement;
+  try { const t = localStorage.getItem('theme'); if (t) root.dataset.theme = t; } catch (e) {}
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    const dark = root.dataset.theme
+      ? root.dataset.theme === 'dark'
+      : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+  });
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
